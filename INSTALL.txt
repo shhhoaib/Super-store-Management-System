@@ -1,0 +1,112 @@
+═══════════════════════════════════════════════
+  SuperStore Management System
+  Installation & Running Guide
+═══════════════════════════════════════════════
+
+PREREQUISITES
+─────────────
+• Windows 10 or later
+• Python 3.10 or higher installed
+  Download from: https://www.python.org/downloads/
+  (Make sure to check "Add Python to PATH" during installation)
+
+STEP 1: EXTRACT THE PROJECT
+────────────────────────────
+Extract the project folder to any location on your computer.
+Example: C:\SuperStore\ or D:\Super Store Management System\
+
+STEP 2: OPEN COMMAND PROMPT / TERMINAL
+───────────────────────────────────────
+Open Command Prompt (cmd) or PowerShell and navigate to the project folder:
+
+    cd "D:\Super Store Management System"
+
+(Replace the path with your actual project location)
+
+STEP 3: INSTALL DEPENDENCIES
+─────────────────────────────
+Run the following command to install all required packages:
+
+    pip install -r requirements.txt
+
+If you encounter permission errors, try:
+
+    pip install --user -r requirements.txt
+
+This will install:
+  • customtkinter     - Modern GUI framework
+  • Pillow            - Image processing
+  • reportlab         - PDF generation
+  • matplotlib        - Charts and graphs
+  • python-barcode    - Barcode generation
+  • opencv-python     - Camera barcode scanning (optional)
+  • pyzbar            - Barcode decoding (optional)
+
+STEP 4: RUN THE APPLICATION
+────────────────────────────
+Run the application with:
+
+    python main.py
+
+Or double-click the main.py file in File Explorer.
+
+On first launch, the application will automatically:
+  1. Create the SQLite database (superstore.db)
+  2. Create all required tables
+  3. Seed default data (categories, admin user)
+
+STEP 5: LOGIN
+──────────────
+Default credentials:
+  • Username: admin
+  • Password: admin123
+
+It is recommended to change the password after first login.
+
+TROUBLESHOOTING
+───────────────
+
+Problem: "Python is not recognized as an internal or external command"
+  → Python is not in your PATH. Reinstall Python and check
+    "Add Python to PATH", or use the full path:
+    C:\Users\YourName\AppData\Local\Programs\Python\Python310\python.exe main.py
+
+Problem: "ModuleNotFoundError: No module named 'customtkinter'"
+  → Dependencies not installed. Run: pip install -r requirements.txt
+
+Problem: "OSError: [WinError 87] The parameter is incorrect"
+  → This may occur when printing. Click "Save PDF" instead and print
+    the saved file manually.
+
+Problem: Application window is too small or large
+  → The main window size can be adjusted by editing the geometry
+    values in main.py.
+
+Problem: Database corruption or need to reset
+  → Use the "Restore" button on the Dashboard (red button with trash icon)
+    to wipe all data and start fresh. This resets everything including
+    products, sales, and user data (except the admin account).
+
+CAMERA BARCODE SCANNING (Optional)
+───────────────────────────────────
+If you have a webcam, you can scan barcodes using the camera:
+  1. In the Billing screen, click the camera icon next to the barcode entry
+  2. Allow camera access when prompted
+  3. Hold a barcode in front of the camera to auto-detect
+
+USB barcode scanners work as keyboard input — just scan directly into the
+barcode search field without any additional setup.
+
+NOTES
+─────
+• This is a fully offline system — no internet required after installation
+• All data is stored locally in superstore.db (SQLite)
+• Settings are stored in settings.json (auto-created)
+• Logs are written to logs/app.log for troubleshooting
+• The export CSV feature uses UTF-8 BOM encoding for Excel compatibility
+
+───────────────────────────────────────────────
+  Created by Mohammad Shoaib
+  Contact: 03053325782
+  Email: mohammad.shhhoaib@gmail.com
+───────────────────────────────────────────────
