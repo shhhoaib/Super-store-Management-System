@@ -12,3 +12,7 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+*.spec
+*.zip
+*.exe
+*.msi

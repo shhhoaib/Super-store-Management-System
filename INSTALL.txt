@@ -3,6 +3,26 @@
   Installation & Running Guide
 ═══════════════════════════════════════════════
 
+OPTION 1: STANDALONE INSTALLER (RECOMMENDED)
+─────────────────────────────────────────────
+For users who just want to run the software without Python:
+
+  1. Download SuperStore_Setup.zip from the GitHub Releases page
+     or get it from the developer
+
+  2. Extract the ZIP file to any folder
+
+  3. Double-click Install.bat
+     (this will install the app and create shortcuts)
+
+  4. Launch from Desktop shortcut: SuperStore
+
+  No Python or technical knowledge required.
+
+OPTION 2: RUN FROM SOURCE (FOR DEVELOPERS)
+───────────────────────────────────────────
+For users who want to run or modify the source code:
+
 PREREQUISITES
 ─────────────
 • Windows 10 or later
