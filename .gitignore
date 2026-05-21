@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+superstore.db
+superstore.db-wal
+superstore.db-shm
+settings.json
+logs/
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/
