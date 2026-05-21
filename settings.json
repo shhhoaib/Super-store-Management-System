@@ -1,0 +1,19 @@
+{
+  "store_name": "My Superstore",
+  "store_address": "123 Main Street, City",
+  "store_phone": "+92 300 0000000",
+  "store_email": "",
+  "tax_rate": 0.0,
+  "theme": "dark",
+  "accent_color": "#2D9CDB",
+  "font_size": "medium",
+  "currency_symbol": "Rs.",
+  "currency_format": "{symbol} {amount:,.2f}",
+  "receipt_footer": "Thank you! Come again.",
+  "receipt_message": "",
+  "store_logo_path": "",
+  "low_stock_alert": true,
+  "db_path": "superstore.db",
+  "version": "1.0.0",
+  "app_name": "SuperStore Manager"
+}
