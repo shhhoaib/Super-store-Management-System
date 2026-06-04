@@ -19,7 +19,43 @@ class DatabaseManager:
         if schema_path.exists():
             with open(schema_path, "r") as f:
                 self.conn.executescript(f.read())
+        self._migrate_schema()
         self._seed_defaults()
+
+    def _migrate_schema(self):
+        for col, col_def in [
+            ("customer_id", "INTEGER REFERENCES customers(id)"),
+            ("customer_name", "TEXT DEFAULT ''"),
+            ("special_message", "TEXT DEFAULT ''"),
+        ]:
+            try:
+                self.conn.execute(f"ALTER TABLE sales ADD COLUMN {col} {col_def}")
+            except Exception:
+                pass
+        for col, col_def in [
+            ("customer_code", "TEXT"),
+        ]:
+            try:
+                self.conn.execute(f"ALTER TABLE customers ADD COLUMN {col} {col_def}")
+            except Exception:
+                pass
+        for col, col_def in [
+            ("supplier_code", "TEXT"),
+            ("business_type", "TEXT DEFAULT ''"),
+            ("gst_number", "TEXT DEFAULT ''"),
+            ("opening_balance", "REAL DEFAULT 0"),
+            ("total_purchases", "REAL DEFAULT 0"),
+            ("total_payments_received", "REAL DEFAULT 0"),
+            ("total_payments_given", "REAL DEFAULT 0"),
+            ("outstanding_balance", "REAL DEFAULT 0"),
+            ("advance_balance", "REAL DEFAULT 0"),
+            ("last_transaction_date", "DATETIME"),
+            ("last_payment_date", "DATETIME"),
+        ]:
+            try:
+                self.conn.execute(f"ALTER TABLE suppliers ADD COLUMN {col} {col_def}")
+            except Exception:
+                pass
 
     def _seed_defaults(self):
         categories = [

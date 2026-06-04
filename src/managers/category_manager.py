@@ -81,7 +81,7 @@ class CategoryManager:
                JOIN products p ON p.category_id = c.id
                JOIN sale_items si ON si.product_id = p.id
                JOIN sales s ON s.id = si.sale_id
-               WHERE s.created_at >= datetime('now', '-' || ? || ' days')
+               WHERE s.created_at >= datetime('now','localtime', '-' || ? || ' days')
                GROUP BY c.id
                ORDER BY total_revenue DESC""",
             (days,),

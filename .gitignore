@@ -5,7 +5,11 @@ __pycache__/
 superstore.db
 superstore.db-wal
 superstore.db-shm
+data/superstore.db
+data/superstore.db-wal
+data/superstore.db-shm
 settings.json
+data/settings.json
 logs/
 .DS_Store
 Thumbs.db

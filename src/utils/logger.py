@@ -63,6 +63,21 @@ class Logger:
             except Exception as e:
                 self._logger.error(f"Failed to write audit log: {e}")
 
+    def get_audit_logs(self, limit: int = 200):
+        if not self._db:
+            return []
+        try:
+            return self._db.fetch_all(
+                """SELECT a.*, u.username
+                   FROM audit_log a
+                   LEFT JOIN users u ON a.user_id = u.id
+                   ORDER BY a.created_at DESC
+                   LIMIT ?""",
+                (limit,),
+            )
+        except Exception:
+            return []
+
     def log_exception(self, exc: Exception, context: str = ""):
         self._logger.exception(f"{context} | {exc}" if context else str(exc))
 

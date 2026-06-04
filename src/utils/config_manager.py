@@ -17,14 +17,14 @@ DEFAULT_CONFIG = {
     "receipt_message": "",
     "store_logo_path": "",
     "low_stock_alert": True,
-    "db_path": "superstore.db",
+    "db_path": "data/superstore.db",
     "version": "1.0.0",
     "app_name": "SuperStore Manager",
 }
 
 
 class ConfigManager:
-    def __init__(self, config_path: str = "settings.json"):
+    def __init__(self, config_path: str = "data/settings.json"):
         self._lock = threading.RLock()
         self._config_path = Path(config_path)
         self._config = {}

@@ -8,13 +8,26 @@ CREATE TABLE IF NOT EXISTS categories (
 
 CREATE TABLE IF NOT EXISTS suppliers (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_code  TEXT UNIQUE,
     name           TEXT NOT NULL,
     contact_person TEXT,
     phone          TEXT,
     email          TEXT,
     address        TEXT,
+    business_type  TEXT DEFAULT '',
+    gst_number     TEXT DEFAULT '',
     notes          TEXT,
-    created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
+    opening_balance     REAL DEFAULT 0,
+    total_purchases     REAL DEFAULT 0,
+    total_payments_received REAL DEFAULT 0,
+    total_payments_given    REAL DEFAULT 0,
+    outstanding_balance    REAL DEFAULT 0,
+    advance_balance       REAL DEFAULT 0,
+    last_transaction_date DATETIME,
+    last_payment_date     DATETIME,
+    is_active       INTEGER DEFAULT 1,
+    created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS products (
@@ -51,6 +64,8 @@ CREATE TABLE IF NOT EXISTS sales (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     invoice_number TEXT NOT NULL UNIQUE,
     cashier_id     INTEGER REFERENCES users(id),
+    customer_id    INTEGER REFERENCES customers(id),
+    customer_name  TEXT DEFAULT '',
     subtotal       REAL NOT NULL DEFAULT 0,
     discount       REAL NOT NULL DEFAULT 0,
     tax_rate       REAL NOT NULL DEFAULT 0,
@@ -59,6 +74,7 @@ CREATE TABLE IF NOT EXISTS sales (
     paid_amount    REAL NOT NULL DEFAULT 0,
     change_amount  REAL NOT NULL DEFAULT 0,
     payment_method TEXT DEFAULT 'cash',
+    special_message TEXT DEFAULT '',
     notes          TEXT,
     created_at     DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -88,6 +104,7 @@ CREATE TABLE IF NOT EXISTS stock_log (
 
 CREATE TABLE IF NOT EXISTS customers (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_code TEXT UNIQUE,
     name          TEXT NOT NULL,
     phone         TEXT,
     email         TEXT,
@@ -99,6 +116,41 @@ CREATE TABLE IF NOT EXISTS customers (
     notes         TEXT,
     created_at    DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS supplier_payment_recipients (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_id INTEGER NOT NULL REFERENCES suppliers(id) ON DELETE CASCADE,
+    name        TEXT NOT NULL,
+    phone       TEXT,
+    designation TEXT DEFAULT '',
+    cnic        TEXT DEFAULT '',
+    relationship TEXT DEFAULT '',
+    remarks     TEXT DEFAULT '',
+    created_at  DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS supplier_ledger (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_id       INTEGER NOT NULL REFERENCES suppliers(id) ON DELETE CASCADE,
+    transaction_date  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    transaction_type  TEXT NOT NULL CHECK(transaction_type IN (
+                        'opening_balance','purchase_invoice','payment_received',
+                        'payment_given','debit_adjustment','credit_adjustment'
+                      )),
+    reference_number  TEXT DEFAULT '',
+    description       TEXT DEFAULT '',
+    debit             REAL DEFAULT 0,
+    credit            REAL DEFAULT 0,
+    running_balance   REAL DEFAULT 0,
+    recipient_id      INTEGER REFERENCES supplier_payment_recipients(id),
+    created_by        INTEGER REFERENCES users(id),
+    created_at        DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_supplier_ledger_supplier ON supplier_ledger(supplier_id);
+CREATE INDEX IF NOT EXISTS idx_supplier_ledger_date  ON supplier_ledger(transaction_date);
+CREATE INDEX IF NOT EXISTS idx_supplier_ledger_type  ON supplier_ledger(transaction_type);
+CREATE INDEX IF NOT EXISTS idx_supplier_payment_recipients_supplier ON supplier_payment_recipients(supplier_id);
 
 CREATE TABLE IF NOT EXISTS audit_log (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,

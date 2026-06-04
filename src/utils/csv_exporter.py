@@ -106,3 +106,32 @@ def export_csv(data, filepath):
         return True
     except Exception:
         return False
+
+
+def export_to_excel(headers, rows, filepath, sheet_name="Sheet1"):
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+        wb = Workbook()
+        ws = wb.active
+        ws.title = sheet_name[:31]
+        header_fill = PatternFill(start_color="6C63FF", end_color="6C63FF", fill_type="solid")
+        header_font = Font(bold=True, color="FFFFFF", size=11)
+        thin = Side(style="thin", color="D0D0E0")
+        border = Border(bottom=thin)
+        for col_idx, h in enumerate(headers, 1):
+            cell = ws.cell(row=1, column=col_idx, value=h)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(horizontal="center")
+        for row_idx, row_data in enumerate(rows, 2):
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws.cell(row=row_idx, column=col_idx, value=val)
+                cell.border = border
+        for col in ws.columns:
+            max_len = max(len(str(c.value or "")) for c in col)
+            ws.column_dimensions[col[0].column_letter].width = min(max_len + 3, 40)
+        wb.save(filepath)
+        return True
+    except Exception:
+        return False

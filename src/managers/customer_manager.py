@@ -2,6 +2,10 @@ class CustomerManager:
     def __init__(self, db):
         self._db = db
 
+    def _generate_customer_code(self):
+        row = self._db.fetch_one("SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM customers")
+        return f"CUS-{row['next_id']:05d}"
+
     def get_all_customers(self, premium_only=False):
         sql = "SELECT * FROM customers"
         params = []
@@ -15,21 +19,27 @@ class CustomerManager:
             "SELECT * FROM customers WHERE id = ?", (customer_id,)
         )
 
+    def get_customer_by_code(self, code: str):
+        return self._db.fetch_one(
+            "SELECT * FROM customers WHERE customer_code = ?", (code,)
+        )
+
     def search_customers(self, query: str):
         return self._db.fetch_all(
-            "SELECT * FROM customers WHERE name LIKE ? OR phone LIKE ? ORDER BY name",
-            (f"%{query}%", f"%{query}%"),
+            "SELECT * FROM customers WHERE name LIKE ? OR phone LIKE ? OR customer_code LIKE ? ORDER BY name",
+            (f"%{query}%", f"%{query}%", f"%{query}%"),
         )
 
     def add_customer(self, name, phone="", email="", address="",
                      is_premium=False, discount_rate=0, notes=""):
         if not name or not name.strip():
             raise ValueError("Customer name is required")
+        code = self._generate_customer_code()
         return self._db.insert(
-            """INSERT INTO customers (name, phone, email, address,
+            """INSERT INTO customers (customer_code, name, phone, email, address,
                is_premium, discount_rate, notes)
-               VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            (name.strip(), phone, email, address,
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (code, name.strip(), phone, email, address,
              1 if is_premium else 0, discount_rate, notes),
         )
 

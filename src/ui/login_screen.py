@@ -163,7 +163,10 @@ class LoginScreen(ctk.CTkFrame):
         except Exception as e:
             self.error_label.configure(text=f"Error: {str(e)}")
         finally:
-            self.login_btn.configure(state="normal", text="    Sign In    ")
+            try:
+                self.login_btn.configure(state="normal", text="    Sign In    ")
+            except Exception:
+                pass
 
     def _animate_in(self):
         self._alpha = 0.0

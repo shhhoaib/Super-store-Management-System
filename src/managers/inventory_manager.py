@@ -63,7 +63,7 @@ class InventoryManager:
             FROM stock_log sl
             LEFT JOIN products p ON sl.product_id = p.id
             LEFT JOIN users u ON sl.user_id = u.id
-            WHERE sl.created_at >= datetime('now', '-' || ? || ' days')
+            WHERE sl.created_at >= datetime('now','localtime', '-' || ? || ' days')
         """
         params = [days]
         if product_id:

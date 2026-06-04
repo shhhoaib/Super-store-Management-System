@@ -10,7 +10,7 @@ class BillingHistoryManager:
             SELECT s.*, u.full_name as cashier_name
             FROM sales s
             LEFT JOIN users u ON s.cashier_id = u.id
-            WHERE s.created_at >= datetime('now', '-' || ? || ' days')
+            WHERE s.created_at >= datetime('now','localtime', '-' || ? || ' days')
             ORDER BY s.created_at DESC
         """
         sales = self._db.fetch_all(sql, (days,))
@@ -78,3 +78,21 @@ class BillingHistoryManager:
             (days,),
         )
         return row["count"] if row else 0
+
+    def get_sales_by_customer(self, customer_id: int, limit: int = 50):
+        sql = """
+            SELECT s.*, u.full_name as cashier_name
+            FROM sales s
+            LEFT JOIN users u ON s.cashier_id = u.id
+            WHERE s.customer_id = ?
+            ORDER BY s.created_at DESC
+            LIMIT ?
+        """
+        sales = self._db.fetch_all(sql, (customer_id, limit))
+        for sale in sales:
+            items = self._db.fetch_all(
+                "SELECT * FROM sale_items WHERE sale_id = ?",
+                (sale["id"],),
+            )
+            sale["items"] = items
+        return sales
